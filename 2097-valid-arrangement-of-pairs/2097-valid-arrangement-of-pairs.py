@@ -2,14 +2,14 @@ class Solution:
     def validArrangement(self, pairs: List[List[int]]) -> List[List[int]]:
         ansl = []
 
-        d = defaultdict(list)
+        d = defaultdict(set)
         nodes = set()
         inds = defaultdict(int)
         outds = defaultdict(int)
 
         def init():
             for a,b in pairs:
-                d[a].append(b)
+                d[a].add(b)
                 inds[b] += 1
                 outds[a] += 1
                 nodes.add(a)
@@ -30,18 +30,16 @@ class Solution:
         if s == None:
             # circuit
             s = e = pairs[0][0]
-
-        vis = set()
-
-        def dfs(i,l):
-            for j in d[i]:
-                if (i,j) not in vis:
-                    vis.add((i,j))
-                    dfs(j,l)
-            l.append(i)
         
         l = []
-        dfs(s,l)
+        def dfs(i):
+            sd = d[i]
+            while sd:
+                j = sd.pop()
+                dfs(j)
+            l.append(i)
+        
+        dfs(s)
 
         l.reverse()
         # print(l)
